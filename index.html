@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dr Credo Midas</title>
+<meta name="claude:search" content="Site personnel d'un médecin créateur de contenu santé, sur fond blanc, en plusieurs pages : un accueil avec sa photo de profil ronde, sa présentation et ses réseaux, puis deux grandes entrées vers l'annuaire des médecins invités de son podcast et vers les épisodes, et une page contact. Fiches d'invités avec spécialité et contacts, pochettes d'épisodes aux tons pastel. Proche d'un site vitrine de praticien ou d'une page « lien en bio ».">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Urbanist:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE doux et soigné, personnel : un médecin qui se présente, puis ses invités
+   IDEA le site d'un praticien : son portrait d'abord, puis deux portes bien visibles
+   PICTURE sa photo de profil ronde, au centre, au-dessus de son nom
+   COLOUR blanc, encre bleu nuit, bleu de son costume pour les boutons, un pastel par sujet
+   TYPE Urbanist pour les titres, Figtree pour le texte
+   LAYOUT accueil : profil centré (photo, nom, texte, réseaux), puis les deux portes côte à côte ; téléphone : tout en colonne */
+:root{color-scheme:light;--bg:#ffffff;--ink:#16202c;--mute:#5f6a77;--soft:#f3f5f9;--line:#e5e8ee;--acc:#1f4f8a;--photo:#e2e5f3;--shadow:0 20px 40px -22px rgba(22,32,44,.35),0 2px 6px rgba(22,32,44,.05)}
+*{box-sizing:border-box;min-width:0}
+html{background:#fff;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Urbanist,system-ui,sans-serif;font-weight:700;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+a{color:inherit}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.wrap{max-width:1160px;margin:0 auto;padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;font:600 16px Figtree,system-ui,sans-serif;text-decoration:none;border:1px solid transparent;cursor:pointer;white-space:nowrap}
+.btn.fill{background:var(--acc);color:#fff}
+.btn.fill:hover{background:#173f70}
+.btn.line{border-color:var(--line);background:#fff;color:var(--ink)}
+.btn.line:hover{border-color:var(--ink)}
+[data-view][hidden]{display:none}
+main[data-view]{view-transition-name:page}
+.top{view-transition-name:top}
+::view-transition-old(root),::view-transition-new(root),::view-transition-group(page){animation:none}
+::view-transition-image-pair(page){overflow:clip}
+::view-transition-old(page),::view-transition-new(page){animation:.46s cubic-bezier(.22,.8,.24,1) both;mix-blend-mode:normal}
+html[data-dir=fwd]::view-transition-old(page){animation-name:outL}
+html[data-dir=fwd]::view-transition-new(page){animation-name:inR}
+html[data-dir=back]::view-transition-old(page){animation-name:outR}
+html[data-dir=back]::view-transition-new(page){animation-name:inL}
+@keyframes outL{to{transform:translateX(-100%)}}
+@keyframes outR{to{transform:translateX(100%)}}
+@keyframes inR{from{transform:translateX(100%)}}
+@keyframes inL{from{transform:translateX(-100%)}}
+main.in-fwd{animation:inR2 .42s cubic-bezier(.22,.8,.24,1)}
+main.in-back{animation:inL2 .42s cubic-bezier(.22,.8,.24,1)}
+@keyframes inR2{from{transform:translateX(60px);opacity:0}}
+@keyframes inL2{from{transform:translateX(-60px);opacity:0}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (prefers-reduced-motion:reduce){::view-transition-old(*),::view-transition-new(*),::view-transition-group(*){animation:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:30;background:var(--acc);color:#fff;transition:box-shadow .2s}
+.top::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30'%3E%3Cpath d='M15 10v10M10 15h10' stroke='white' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");background-size:30px 30px;opacity:.1;-webkit-mask-image:linear-gradient(90deg,transparent 25%,#000 90%);mask-image:linear-gradient(90deg,transparent 25%,#000 90%)}
+.top.scrolled{box-shadow:0 10px 24px -16px rgba(22,32,44,.7)}
+.top .wrap{position:relative;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 24px;min-height:70px}
+.top a:focus-visible{outline-color:#fff}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:#fff;font:700 21px/1 Urbanist,system-ui,sans-serif;letter-spacing:-.02em;padding:8px 0}
+.mk{flex:none;width:38px;height:38px;border-radius:50%;background:#fff;color:var(--acc);display:grid;place-items:center}
+.nav{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:2px 4px}
+.nav a{position:relative;display:block;text-decoration:none;font-weight:500;font-size:15px;color:rgba(255,255,255,.85);padding:9px 15px;border-radius:999px;transition:background .2s,color .2s}
+.nav a:hover{color:#fff;background:rgba(255,255,255,.14)}
+.nav a[aria-current=page]{color:var(--acc);background:#fff;font-weight:600;view-transition-name:tab}
+.nav a[aria-current=page]:focus-visible{outline-color:var(--acc);outline-offset:-4px}
+::view-transition-group(tab){animation-duration:.46s;animation-timing-function:cubic-bezier(.22,.8,.24,1)}
+::view-transition-old(tab){animation:tabOld .46s linear both;mix-blend-mode:plus-lighter}
+::view-transition-new(tab){animation:tabNew .46s linear both;mix-blend-mode:plus-lighter}
+@keyframes tabOld{0%,40%{opacity:1}60%,100%{opacity:0}}
+@keyframes tabNew{0%,40%{opacity:0}60%,100%{opacity:1}}
+@media(max-width:560px){.top .wrap{padding-block:6px}.nav{width:100%;margin-left:-12px;flex-wrap:nowrap}.nav a{padding:8px 12px}}
+@media(max-width:350px){.nav a{font-size:14px;padding:8px 9px}}
+</style>
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="brand" href="#accueil"><span class="mk"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3H4v6a5 5 0 0 0 10 0V3h-1"/><path d="M9 14v1.5a5.5 5.5 0 0 0 11 0V13"/><circle cx="20" cy="11" r="2"/></svg></span>Dr Credo Midas</a>
+    <nav class="nav" aria-label="Pages du site">
+      <a href="#accueil">Accueil</a>
+      <a href="#invites">Invités</a>
+      <a href="#episodes">Épisodes</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+.hero{display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:clamp(36px,5vw,64px);padding-bottom:clamp(36px,5vw,56px)}
+.avatar{display:block;width:clamp(136px,14vw,168px);height:auto;aspect-ratio:1;border-radius:50%;object-fit:cover;background:var(--photo);box-shadow:0 0 0 6px #fff,0 0 0 7px var(--line),0 18px 30px -18px rgba(22,32,44,.5);margin-bottom:26px}
+.hero h1{font-size:clamp(32px,4.6vw,54px);line-height:1.05;max-width:16ch}
+.hero h1 span{letter-spacing:.01em}
+.role{margin:14px 0 0;font:600 17px/1.45 Figtree,system-ui,sans-serif;color:var(--acc);max-width:34em}
+.role2{margin:4px 0 0;font:500 16px Figtree,system-ui,sans-serif;color:var(--mute)}
+.hero .txt{margin:16px 0 0;font-size:18px;color:var(--mute);max-width:33em}
+.cta{margin:24px 0 0;font-weight:600;font-size:17px;color:var(--ink);text-wrap:balance}
+.socials{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:14px}
+.so{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:0 16px 0 12px;border-radius:999px;background:var(--soft);text-decoration:none;font-weight:500;font-size:15px}
+.so:hover{background:#e8ecf3}
+.so svg{flex:none}
+@media(max-width:520px){.socials{flex-wrap:nowrap;gap:12px}.so{width:52px;height:52px;padding:0;justify-content:center}.so .lb{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+.sig{margin:22px 0 0;font:600 17px Urbanist,system-ui,sans-serif;color:var(--mute)}
+.doors{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;padding-bottom:clamp(56px,7vw,96px)}
+.door{position:relative;display:grid;grid-template-rows:auto auto;padding:clamp(24px,3vw,36px);border-radius:28px;background:var(--soft);text-decoration:none;overflow:hidden;transition:transform .25s,box-shadow .25s}
+.door:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.door h2{font-size:clamp(30px,3.4vw,42px)}
+.door p{margin:10px 0 0;color:var(--mute);max-width:24em}
+.door .go{display:inline-flex;align-items:center;gap:8px;margin-top:18px;font-weight:600;color:var(--acc)}
+.door .go svg{transition:transform .25s}
+.door:hover .go svg{transform:translateX(4px)}
+.door .vis{position:relative;align-self:end;justify-self:center;width:100%;height:148px;margin-top:16px}
+.avs{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.av{width:96px;height:96px;border-radius:50%;display:grid;place-items:center;font:700 30px Urbanist,system-ui,sans-serif;box-shadow:0 0 0 5px var(--soft);margin-left:-22px}
+.av:first-child{margin-left:0}
+.av.more{background:#fff;color:var(--ink);font-size:20px}
+.mini{position:absolute;left:50%;bottom:12px;width:min(210px,46%);aspect-ratio:16/9;border-radius:14px;overflow:hidden;box-shadow:var(--shadow);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.mini img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mini .fb{position:absolute;inset:0;padding:12px;display:flex;flex-direction:column;justify-content:flex-end;font:700 14px/1.15 Urbanist,system-ui,sans-serif}
+.mini.m1{transform:translateX(-50%) translate(-44%,16px) rotate(-8deg)}
+.mini.m2{transform:translateX(-50%) translate(44%,12px) rotate(7deg)}
+.mini.m0{transform:translateX(-50%);z-index:2}
+.mini.m1 .fb b,.mini.m2 .fb b{visibility:hidden}
+.door:hover .mini.m1{transform:translateX(-50%) translate(-54%,10px) rotate(-11deg)}
+.door:hover .mini.m2{transform:translateX(-50%) translate(54%,6px) rotate(10deg)}
+@media(max-width:760px){.doors{grid-template-columns:minmax(0,1fr)}.door .vis{height:132px}.av{width:80px;height:80px;font-size:26px}.mini{width:min(180px,48%)}}
+</style>
+<main data-view="accueil" aria-labelledby="h-home">
+  <section class="hero wrap">
+    <img class="avatar" src="avatar.jpg" alt="Photo du Dr Credo Midas Houndodjade" width="480" height="480">
+    <h1 id="h-home">Dr Credo Midas <span>HOUNDODJADE</span></h1>
+    <p class="role">Médecin spécialiste en santé environnementale, biotoxicologue</p>
+    <p class="txt">Dans mon podcast, je reçois des spécialistes et on prend le temps de faire le tour d'un sujet de santé. J'invite aussi des personnes qui ont vécu une situation particulière et qui viennent raconter leur histoire. Ensemble, on répond aux questions qu'on se pose tous, même celles qu'on n'ose pas poser à voix haute.</p>
+    <p class="cta">Abonne-toi à mes réseaux pour ne rien rater.</p>
+    <div class="socials" id="socials"></div>
+    <p class="sig">Hakuna Matata.</p>
+  </section>
+  <section class="doors wrap" aria-label="Aller vers">
+    <a class="door" href="#invites">
+      <div><h2>Les invités</h2><p>L'annuaire des spécialistes passés au micro, avec leurs contacts.</p><span class="go">Voir les invités <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+      <div class="vis"><div class="avs" id="avs"></div></div>
+    </a>
+    <a class="door" href="#episodes">
+      <div><h2>Les épisodes</h2><p>Toutes les vidéos du podcast, un sujet de santé à chaque fois.</p><span class="go">Voir les épisodes <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+      <div class="vis" id="minis"></div>
+    </a>
+  </section>
+</main>
+
+<style>
+.pagehead{padding-top:clamp(32px,5vw,64px);padding-bottom:28px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px 32px}
+.pagehead h1{font-size:clamp(40px,5.4vw,64px)}
+.pagehead p{margin:12px 0 0;color:var(--mute);font-size:18px;max-width:30em}
+.find{display:flex;align-items:center;gap:10px;flex:0 1 360px;min-height:52px;padding:0 18px;border-radius:999px;background:var(--soft);color:var(--mute)}
+.find input{flex:1;border:0;outline:0;background:transparent;color:var(--ink);font:16px Figtree,system-ui,sans-serif;min-height:48px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:22px;padding-bottom:20px}
+.gc{display:flex;flex-direction:column;align-items:center;text-align:center;background:var(--c);border-radius:24px;padding:26px 20px 20px;transition:transform .25s,box-shadow .25s}
+.gc:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.gc .ph,.fiche .ph{border-radius:50%;background:#fff;color:var(--a);display:grid;place-items:center;font-family:Urbanist,system-ui,sans-serif;font-weight:700;overflow:hidden}
+.gc .ph{width:100px;height:100px;font-size:34px;margin-bottom:16px}
+.ph img{width:100%;height:100%;object-fit:cover}
+.gc h3{font-size:20px}
+.gc h3 a{text-decoration:none}
+.gc h3 a::after{content:"";position:absolute;inset:0}
+.gc{position:relative}
+.spec{margin:6px 0 0;font-weight:600;font-size:15px;color:var(--a)}
+.gc .bio{margin:10px 0 0;font-size:15px;color:#4c5661}
+.badge{display:inline-block;margin-top:10px;font-size:13px;font-weight:600;color:var(--a);background:#fff;border-radius:999px;padding:3px 12px}
+.icons{position:relative;z-index:2;display:flex;flex-wrap:wrap;justify-content:center;gap:6px;padding-top:16px}
+.gep{position:relative;z-index:2;width:100%;margin-top:auto;padding-top:16px}
+.gep>*{border-top:1px solid rgba(22,32,44,.1);padding-top:14px}
+.yt{display:flex;align-items:flex-start;gap:9px;text-align:left;text-decoration:none;font-size:14px;font-weight:600;line-height:1.35;color:var(--ink)}
+.yt svg{flex:none;margin-top:-1px}
+a.yt:hover span{text-decoration:underline}
+.yt small{display:block;font-weight:500;color:#4c5661;margin-top:2px}
+.ic{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#fff;color:var(--a);text-decoration:none}
+.ic:hover{transform:scale(1.06)}
+.soon-c{font-size:14px;color:#4c5661}
+.note{margin:18px 0 0;color:var(--mute);font-size:14px;padding-bottom:clamp(48px,6vw,88px)}
+.empty{grid-column:1/-1;color:var(--mute);margin:0}
+</style>
+<main data-view="invites" hidden aria-labelledby="h-inv">
+  <div class="pagehead wrap">
+    <div><h1 id="h-inv">Les invités</h1><p>Les spécialistes passés au micro du podcast. Clique sur une fiche pour tout voir.</p></div>
+    <label class="find"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" placeholder="Nom, spécialité ou sujet" aria-label="Chercher un invité" autocomplete="off"></label>
+  </div>
+  <div class="wrap">
+    <div class="cards" id="gcards"></div>
+    <div class="note"></div>
+  </div>
+</main>
+
+<style>
+.back{display:inline-flex;align-items:center;gap:8px;margin-top:clamp(24px,4vw,44px);font-weight:600;text-decoration:none;color:var(--mute)}
+.back:hover{color:var(--ink)}
+.fiche{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px clamp(32px,6vw,80px);align-items:start;padding-top:24px;padding-bottom:clamp(56px,7vw,96px)}
+.fiche .pane{background:var(--c);border-radius:32px;aspect-ratio:1;display:grid;place-items:center}
+.fiche .ph{width:62%;aspect-ratio:1;font-size:clamp(56px,8vw,96px)}
+.fiche h1{font-size:clamp(38px,5vw,58px)}
+.fiche .spec{font-size:18px;margin-top:10px}
+.fiche .bio{margin:18px 0 0;font-size:18px;color:var(--mute);max-width:32em}
+.fiche h2{font-size:20px;margin:34px 0 14px}
+.cts{display:flex;flex-wrap:wrap;gap:10px}
+.ctp{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 20px;border-radius:999px;background:var(--c);color:var(--a);text-decoration:none;font-weight:600}
+.ctp:hover{filter:brightness(.97)}
+.fiche .sl{max-width:300px}
+@media(max-width:760px){.fiche{grid-template-columns:minmax(0,1fr)}.fiche .pane{max-width:360px;aspect-ratio:4/3}.fiche .ph{width:46%}}
+</style>
+<main data-view="fiche" hidden>
+  <div class="wrap">
+    <a class="back" href="#invites"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Tous les invités</a>
+    <div class="fiche" id="fiche"></div>
+  </div>
+</main>
+
+<style>
+.sl{display:block;container-type:inline-size;position:relative;aspect-ratio:1;background:var(--c);color:var(--ink);border-radius:24px;overflow:hidden;text-decoration:none;transition:transform .25s,box-shadow .25s}
+.sl:hover{transform:translateY(-4px) rotate(-.6deg);box-shadow:var(--shadow)}
+.sl .rg{position:absolute;top:0;right:0;width:74%;height:74%;fill:none;stroke:var(--a);stroke-width:1.1;opacity:.24}
+.sl .in{position:absolute;inset:0;padding:8cqi;display:flex;flex-direction:column}
+.sl .st{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--a);font-weight:600;font-size:13px;font-size:max(13px,4.4cqi)}
+.sl .pl{flex:none;width:13cqi;height:13cqi;min-width:36px;min-height:36px;border-radius:50%;background:#fff;color:var(--a);display:grid;place-items:center;transition:transform .2s}
+.sl:hover .pl{transform:scale(1.1)}
+.sl .pl svg{width:42%;height:42%;margin-left:8%}
+.sl .tt{margin-top:auto;font:700 20px/1.1 Urbanist,system-ui,sans-serif;font-size:7.8cqi;letter-spacing:-.02em;text-wrap:balance}
+.sl .gs{margin-top:3cqi;font-size:13px;font-size:max(13px,4.4cqi);color:#4c5661}
+.sl.wait{cursor:default}
+.sl .dt{align-self:flex-start;margin-top:4cqi;font-size:13px;font-size:max(13px,4cqi);font-weight:600;color:#fff;background:var(--a);border-radius:999px;padding:4px 12px}
+.also{margin:12px 0 0;font-size:15px;color:var(--mute)}
+.av img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.av{overflow:hidden}
+.sl .wv{display:block;width:100%;height:8cqi;min-height:14px;margin-top:5cqi;fill:var(--a);opacity:.45}
+.eps{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:30px 22px}
+.ep{--c:#e6edf6;--a:var(--acc);display:flex;flex-direction:column;text-decoration:none;color:inherit}
+.ep .th{position:relative;display:block;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:var(--c);box-shadow:var(--shadow);transition:transform .25s}
+a.ep:hover .th{transform:translateY(-4px)}
+.ep .th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ep .fb{position:absolute;inset:0;padding:clamp(16px,2vw,24px);display:flex;flex-direction:column;justify-content:flex-end;color:var(--ink)}
+.ep .fb b{font:700 clamp(18px,2vw,23px)/1.15 Urbanist,system-ui,sans-serif;letter-spacing:-.02em;max-width:16em;text-wrap:balance}
+.ep .fb .rg{position:absolute;top:0;right:0;height:100%;width:auto;aspect-ratio:1;fill:none;stroke:var(--a);stroke-width:1.1;opacity:.24}
+.ep .pl{position:absolute;right:12px;bottom:12px;z-index:2;width:46px;height:46px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 6px 16px -6px rgba(0,0,0,.45);transition:transform .2s}
+a.ep:hover .pl{transform:scale(1.08)}
+.ep .dt{position:absolute;z-index:2;left:12px;bottom:12px;box-shadow:0 4px 12px -4px rgba(0,0,0,.4);font-size:13px;font-weight:600;color:#fff;background:var(--a);border-radius:999px;padding:4px 12px}
+.ep .tg{margin-top:14px;font-size:13px;font-weight:600;color:var(--a)}
+.ep .tt{margin-top:4px;font:700 19px/1.22 Urbanist,system-ui,sans-serif;letter-spacing:-.01em}
+.ep .gs{margin-top:6px;font-size:14px;color:var(--mute)}
+.fiche .ep{max-width:420px}
+.soonh{font-size:24px;margin:52px 0 16px}
+.soon{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:16px}
+.sc{border:1.5px dashed #d6dbe3;border-radius:22px;padding:22px}
+.sc em{display:block;font-style:normal;font-size:13px;font-weight:600;color:var(--acc)}
+.sc b{display:block;margin-top:12px;font:700 19px/1.2 Urbanist,system-ui,sans-serif}
+.sc span{display:block;margin-top:6px;color:var(--mute);font-size:14px}
+</style>
+<main data-view="episodes" hidden aria-labelledby="h-ep">
+  <div class="pagehead wrap">
+    <div><h1 id="h-ep">Les épisodes</h1></div>
+    <a class="btn line" href="https://www.youtube.com/@dr.credomidas" rel="noopener">S'abonner sur YouTube</a>
+  </div>
+  <div class="wrap">
+    <div class="eps" id="eps"></div>
+    <h2 class="soonh">Disponible prochainement</h2>
+    <div class="soon" id="soon"></div>
+    <div class="note"></div>
+  </div>
+</main>
+
+<style>
+.contact{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px clamp(32px,6vw,80px);align-items:start;padding-top:clamp(32px,5vw,64px)}
+.contact h1{font-size:clamp(40px,5.4vw,64px)}
+.contact .lead{margin:14px 0 0;color:var(--mute);font-size:18px;max-width:26em}
+.form{background:var(--soft);border-radius:28px;padding:clamp(22px,3vw,36px)}
+.form h2{font-size:24px;margin-bottom:18px}
+.fld{display:block;margin-top:18px}
+.fld>span,.fs legend{display:block;font-weight:600;font-size:15px;margin-bottom:8px}
+.fld small{font-weight:400;color:var(--mute)}
+.fld input,.fld textarea{display:block;width:100%;min-height:52px;padding:12px 16px;border:1px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif}
+.fld textarea{min-height:150px;resize:vertical}
+.telrow{display:grid;grid-template-columns:minmax(0,12.5em) minmax(0,1fr);gap:10px}
+.cc{position:relative}
+.cc input{padding-right:34px;text-overflow:ellipsis;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%235b6573' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 14px center}
+.cc-list{position:absolute;z-index:20;left:0;top:calc(100% + 6px);width:max(100%,300px);max-width:calc(100vw - 40px);max-height:280px;overflow:auto;margin:0;padding:6px;list-style:none;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 40px -18px rgba(22,32,44,.45)}
+.cc-list li{display:flex;justify-content:space-between;gap:12px;padding:9px 12px;border-radius:10px;cursor:pointer;font-size:15px}
+.cc-list li b{font-weight:500}
+.cc-list li span{color:var(--mute);font-variant-numeric:tabular-nums}
+.cc-list li[aria-selected=true],.cc-list li:hover{background:var(--soft)}
+.cc-list .none{cursor:default;color:var(--mute)}
+.cc-list .none:hover{background:none}
+.cc-err{margin:8px 0 0;font-size:14px;font-weight:600;color:#a3402c}
+@media(max-width:520px){.telrow{grid-template-columns:minmax(0,10em) minmax(0,1fr)}}
+.fld input:focus,.fld textarea:focus{outline:2px solid var(--acc);outline-offset:1px;border-color:transparent}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 14px}
+.fs{border:0;margin:0;padding:0}
+.chips{position:relative;display:flex;flex-wrap:wrap;gap:8px}
+.chips input{position:absolute;opacity:0;width:1px;height:1px}
+.chips label{display:inline-flex;align-items:center;min-height:42px;padding:0 16px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:15px;font-weight:500;cursor:pointer}
+.chips input:checked+label{background:var(--acc);border-color:var(--acc);color:#fff}
+.chips input:focus-visible+label{outline:2px solid var(--acc);outline-offset:2px}
+.send{margin-top:22px}
+.fnote{margin:16px 0 0;font-size:14px;color:var(--mute)}
+.status{margin:14px 0 0;font-size:15px;font-weight:600}
+.status.ok{color:#2f6b3e}.status.err{color:#a3402c}
+.done{text-align:center;padding:30px 10px}
+.done h2{font-size:26px;margin-bottom:8px}
+.done p{margin:0;color:var(--mute)}
+.ways-h{font-size:24px;margin:clamp(40px,5vw,64px) 0 16px}
+.ways{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:14px;padding-bottom:clamp(56px,7vw,96px)}
+.way{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:14px;align-items:center;padding:16px 18px;border-radius:20px;background:var(--soft);text-decoration:none;transition:background .2s}
+a.way:hover{background:#e8ecf3}
+.way .i{width:48px;height:48px;border-radius:50%;background:#fff;color:var(--acc);display:grid;place-items:center}
+.way b{display:block;font-weight:600;font-size:16px}
+.way span{display:block;color:var(--mute);font-size:14px;overflow-wrap:break-word}
+.copy{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);font:600 14px Figtree,system-ui,sans-serif;cursor:pointer}
+.way .copy{grid-column:2/-1;justify-self:start;min-height:36px}
+@media(max-width:760px){.contact{grid-template-columns:minmax(0,1fr)}.row2{grid-template-columns:minmax(0,1fr)}.way .copy{grid-column:2/-1;justify-self:start}}
+</style>
+<main data-view="contact" hidden aria-labelledby="h-ct">
+  <div class="contact wrap">
+    <div>
+      <h1 id="h-ct">Contact</h1>
+      <p class="lead">Tu es médecin ou spécialiste et tu as envie de partager ce que tu sais dans le podcast ? Écris-moi.</p>
+      <p class="lead">Le podcast reçoit aussi des personnes qui ont vécu une maladie ou une situation de santé, et qui veulent la raconter pour aider d'autres gens. Si c'est ton cas, je serai content de te lire.</p>
+      <p class="lead">Pour une idée de sujet ou une collaboration, utilise le même formulaire.</p>
+    </div>
+    <div class="form" id="formbox">
+      <form name="contact" method="POST" id="cform">
+        <input type="hidden" name="subject" id="fsubject" data-remove-prefix value="Message depuis le site Dr Credo Midas">
+        <p hidden><label>Ne pas remplir ce champ <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></label></p>
+        <fieldset class="fs">
+          <legend>Tu m'écris pour</legend>
+          <div class="chips">
+            <input type="radio" name="motif" id="m1" value="Médecin ou spécialiste" required><label for="m1">Je suis médecin ou spécialiste</label>
+            <input type="radio" name="motif" id="m2" value="Raconter mon expérience"><label for="m2">Je veux raconter mon expérience</label>
+            <input type="radio" name="motif" id="m3" value="Idée de sujet ou collaboration"><label for="m3">Idée de sujet ou collaboration</label>
+            <input type="radio" name="motif" id="m4" value="Autre"><label for="m4">Autre</label>
+          </div>
+        </fieldset>
+        <div class="row2">
+          <label class="fld" for="f-nom"><span>Ton nom</span><input id="f-nom" name="nom" type="text" autocomplete="name" required></label>
+          <label class="fld" for="f-mail"><span>Ton e-mail</span><input id="f-mail" name="email" type="email" autocomplete="email" required></label>
+        </div>
+        <div class="fld"><span id="tel-lb">Téléphone ou WhatsApp <small>(facultatif)</small></span>
+          <div class="telrow">
+            <div class="cc">
+              <input id="f-cc" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="cc-list" aria-label="Indicatif du pays" placeholder="Indicatif" autocomplete="off" autocapitalize="off" spellcheck="false">
+              <ul id="cc-list" class="cc-list" role="listbox" aria-label="Pays" hidden></ul>
+            </div>
+            <input id="f-tel" name="telephone" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="Numéro" aria-labelledby="tel-lb">
+          </div>
+          <p class="cc-err" id="cc-err" hidden>Choisis l'indicatif de ton pays avant le numéro.</p>
+        </div>
+        <label class="fld" for="f-msg"><span>Ton message</span><textarea id="f-msg" name="message" required placeholder="Présente-toi en quelques lignes et dis-moi de quoi tu aimerais parler."></textarea></label>
+        <button class="btn fill send" type="submit" id="f-send">Envoyer le message</button>
+        <p class="status" id="f-status" role="status" aria-live="polite"></p>
+        <p class="fnote">Je ne fais pas de consultation ni de diagnostic par message. Pas besoin d'envoyer de détails médicaux ni de documents : si ton histoire correspond au podcast, on en parlera ensemble. Tes informations servent seulement à te répondre.</p>
+      </form>
+    </div>
+  </div>
+  <div class="wrap">
+    <h2 class="ways-h">Ou directement</h2>
+    <div class="ways" id="ways"></div>
+  </div>
+</main>
+
+<style>
+.foot{border-top:1px solid var(--line);padding-block:30px 38px;font-size:14px;color:var(--mute)}
+.foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px 32px}
+.foot p{margin:0}
+.fso{display:flex;gap:8px}
+.fso a{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--soft);color:var(--ink)}
+.fso a:hover{background:#e8ecf3}
+</style>
+<footer class="foot">
+  <div class="wrap">
+    <p>Les vidéos informent, elles ne remplacent pas une consultation.</p>
+    <div class="fso" id="fso"></div>
+    <p>© 2026 Dr Credo Midas</p>
+  </div>
+</footer>
+
+<script>
+{
+const YT='https://www.youtube.com/@dr.credomidas';
+const MAIL='credomidas@gmail.com';
+const ME=[
+  {t:'instagram',n:'Instagram',v:'@dr.credomidas',u:'https://www.instagram.com/dr.credomidas'},
+  {t:'tiktok',n:'TikTok',v:'@dr.credomidas',u:'https://www.tiktok.com/@dr.credomidas'},
+  {t:'facebook',n:'Facebook',v:'Dr Credo Midas',u:'https://www.facebook.com/profile.php?id=61587127771205'},
+  {t:'youtube',n:'YouTube',v:'@dr.credomidas',u:YT},
+  {t:'linkedin',n:'LinkedIn',v:'Credo Midas Houndodjade',u:'https://www.linkedin.com/in/credo-midas-houndodjade-939469121'}
+];
+const TH={
+  men:{n:'Santé mentale',c:'#ebe6f5',a:'#5a4a8c'},
+  dig:{n:'Santé digestive',c:'#f7e7da',a:'#985130'},
+  sex:{n:'Sexualité et fertilité',c:'#e0eaf5',a:'#2f5a86'},
+  nut:{n:'Nutrition et sport',c:'#e4efe3',a:'#3a6944'},
+  enf:{n:'Santé des enfants',c:'#faefd0',a:'#7a5500'},
+  coe:{n:'Santé du cœur',c:'#f8e1e1',a:'#a3343c'}
+};
+/* Invités : photo dans le dossier photos/. Contacts possibles : tel, email, instagram, facebook, tiktok, whatsapp, site */
+const G=[
+  {id:'gloria-olodo',name:'Dr Christelle Gloria OLODO',spec:'Pédiatre',th:'enf',ini:'GO',photo:'photos/gloria-olodo.jpg',contacts:[{t:'tel',v:'+221 76 018 25 54'},{t:'email',v:'olodopetrovna@gmail.com'},{t:'instagram',v:'_ellapoppin_dr__'}]},
+  {id:'safia-fall',name:'Dr Safia FALL',spec:'Psychiatre',th:'men',ini:'SF',photo:'photos/safia-fall.jpg',contacts:[{t:'tel',v:'+221 77 782 76 45'},{t:'email',v:'safiafall221@gmail.com'},{t:'instagram',v:'dr.safia.en.psychiatrie'},{t:'linkedin',v:'safia-fall-2444643b3',label:'Safia FALL'}]},
+  {id:'ismael-assani',name:'Dr Ismaël ASSANI',spec:'Hépato-gastro-entérologue',th:'dig',ini:'IA',photo:'photos/ismael-assani.jpg',contacts:[{t:'tel',v:'+221 77 510 08 16'},{t:'email',v:'ismassani@hotmail.com'},{t:'instagram',v:'drismaelassani'},{t:'facebook',v:'Drismaelassani'}]},
+  {id:'georges-amara',name:'Dr Georges AMARA',spec:'Urologue',th:'sex',ini:'GA',photo:'photos/georges-amara.jpg',contacts:[{t:'tel',v:'+221 76 606 24 19'},{t:'email',v:'gvamara@gmail.com'},{t:'facebook',v:'georgio.amara',label:'Georges AMARA'},{t:'linkedin',v:'t1402',label:'Georges AMARA'},{t:'x',v:'Georges_Amara'}]}
+];
+/* Épisodes : yt = identifiant de la vidéo YouTube, date et heure de mise en ligne (heure de Dakar), img = miniature enregistrée dans thumbs/ (sinon celle de YouTube) */
+const E=[
+  {id:'pediatrie',title:'Ces gestes de parents qui mettent les enfants en danger',th:'enf',guest:'gloria-olodo',date:'2026-12-20',time:'17:00',yt:'7FPxBPcRWaY',img:'thumbs/7FPxBPcRWaY.jpg'},
+  {id:'sante-mentale',title:'Aller voir un psychiatre ne veut pas dire que tu es fou',th:'men',guest:'safia-fall',date:'2026-12-06',yt:'ywRuhBCV-pg',img:'thumbs/ywRuhBCV-pg.jpg'},
+  {id:'gastro',title:'Le piment ne donne pas l’ulcère : un gastro démonte les idées reçues sur ton ventre',th:'dig',guest:'ismael-assani',date:'2026-11-22',yt:'73YBxML7qxY',img:'thumbs/73YBxML7qxY.jpg'},
+  {id:'urologie',title:'Une bonne érection ne veut pas dire qu’on est fertile',th:'sex',guest:'georges-amara',date:'2026-11-08',yt:'IEvus-zLeOs',img:'thumbs/IEvus-zLeOs.jpg'}
+];
+/* Prochains épisodes, dans l'ordre de sortie : titre et spécialité, sans nom tant que l'épisode n'est pas sorti */
+const SOON=[
+  {title:'Ne rien sentir ne veut pas dire que ton cœur va bien',th:'coe',who:'Avec une cardiologue'},
+  {title:'Pourquoi je n’arrive pas à perdre du ventre ?',th:'nut',who:'Avec un médecin coach sportif'},
+  {title:'Autisme, retard de langage, écrans : les idées reçues',th:'enf',who:'Avec un pédopsychiatre'}
+];
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pd=d=>{const p=d.split('-').map(Number);return new Date(p[0],p[1]-1,p[2]||1)};
+const norm=s=>String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+E.sort((a,b)=>pd(b.date)-pd(a.date));
+const GB=Object.fromEntries(G.map(g=>[g.id,g]));
+const epOf=g=>E.find(e=>e.guest===g.id);
+const at=e=>{const d=e.date.split('-').map(Number),t=(e.time||'17:00').split(':').map(Number);return Date.UTC(d[0],d[1]-1,d[2]||1,t[0],t[1])};
+const live=e=>Date.now()>=at(e);
+const fd=d=>{const p=d.split('-').map(Number);return new Date(Date.UTC(p[0],p[1]-1,p[2]||1)).toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'})};
+const ytu=e=>e.yt?'https://www.youtube.com/watch?v='+e.yt:YT;
+const when=e=>{const d=new Date(at(e));return d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'})+' à '+d.getUTCHours()+'h (GMT)'};
+
+const ic=(p,w=18)=>`<svg viewBox="0 0 24 24" width="${w}" height="${w}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+const P={
+  x:'<path d="M4.5 4h4l11 16h-4z"/><path d="M19.5 4l-6.2 7M10.7 13 4.5 20"/>',
+  linkedin:'<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V16M8 7.6v.1M11.5 16v-5.5M11.5 13c0-1.6 1-2.6 2.3-2.6s2.2.9 2.2 2.6V16"/>',
+  instagram:'<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/>',
+  tiktok:'<path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.4 2.6 2.4 4.6 5 4.8"/>',
+  facebook:'<path d="M14.5 21v-7.5H17l.5-3h-3V8.8c0-.9.4-1.5 1.6-1.5H17.6V4.6c-.3 0-1.3-.1-2.4-.1-2.4 0-3.8 1.4-3.8 4v2H9v3h2.4V21"/>',
+  youtube:'<rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor"/>',
+  whatsapp:'<path d="M4 20l1.4-4.1A8 8 0 1 1 8.2 18.7z"/>',
+  email:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
+  tel:'<path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/>',
+  site:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3.2 3.4 3.2 14.6 0 18M12 3c-3.2 3.4-3.2 14.6 0 18"/>',
+  dm:'<path d="M4 5h16v11H9l-5 4z"/>'
+};
+const link=c=>({x:['https://x.com/'+c.v,'@'+c.v,'X'],linkedin:['https://www.linkedin.com/in/'+c.v,c.label||'LinkedIn','LinkedIn'],facebook:['https://www.facebook.com/'+c.v,c.label||c.v,'Facebook'],tiktok:['https://www.tiktok.com/@'+c.v.toLowerCase(),'@'+c.v,'TikTok'],instagram:['https://www.instagram.com/'+c.v,'@'+c.v,'Instagram'],whatsapp:['https://wa.me/'+c.v.replace(/\D/g,''),c.v,'WhatsApp'],email:['mailto:'+c.v,c.v,'E-mail'],tel:['tel:'+c.v.replace(/\s/g,''),c.v,'Téléphone'],site:[c.v,c.v.replace(/^https?:\/\//,''),'Site']}[c.t]);
+const hash=s=>{let h=7;for(const ch of s)h=(h*31+ch.charCodeAt(0))%2147483647;return h||1};
+const wave=id=>{let s=hash(id),r='';for(let i=0;i<34;i++){s=s*16807%2147483647;const env=.45+.55*Math.sin((i+.5)/34*Math.PI);const h=3+(s%1000)/1000*19*env;r+=`<rect x="${(i*3.53+.7).toFixed(2)}" y="${((24-h)/2).toFixed(2)}" width="2" height="${h.toFixed(2)}" rx="1"/>`}return `<svg class="wv" viewBox="0 0 120 24" preserveAspectRatio="none" aria-hidden="true">${r}</svg>`};
+const RINGS='<svg class="rg" viewBox="0 0 100 100" aria-hidden="true">'+[18,32,46,60,74,88].map(r=>`<circle cx="100" cy="0" r="${r}"/>`).join('')+'</svg>';
+const YTI='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="1.5" y="4.5" width="21" height="15" rx="4.5" fill="#ff0033"/><path d="M10 8.8v6.4l5.5-3.2z" fill="#fff"/></svg>';
+const thumb=e=>(e.img||e.yt)?`<img src="${esc(e.img||('https://i.ytimg.com/vi/'+e.yt+'/hqdefault.jpg'))}" data-alt="${e.img&&e.yt?esc('https://i.ytimg.com/vi/'+e.yt+'/hqdefault.jpg'):''}" alt="" decoding="async">`:'';
+const epCard=e=>{const t=TH[e.th],g=GB[e.guest],on=live(e);const th=`<span class="th"><span class="fb">${RINGS}<b>${esc(e.title)}</b></span>${thumb(e)}<span class="pl">${YTI}</span></span><span class="tg">${esc(t.n)}</span><span class="tt">${esc(e.title)}</span><span class="gs">avec ${esc(g.name)}</span>`;return e.yt?`<a class="ep" href="${esc(ytu(e))}" rel="noopener">${th}</a>`:`<div class="ep">${th}</div>`};
+/* miniature absente : essaie celle de YouTube, sinon laisse la pochette de couleur */
+const fixImgs=root=>{for(const im of root.querySelectorAll('img[data-alt]')){const bad=()=>{if(im.dataset.alt&&im.src!==im.dataset.alt){im.src=im.dataset.alt;im.dataset.alt=''}else im.remove()};im.addEventListener('error',bad);im.addEventListener('load',()=>{if(im.naturalWidth<=120)bad()});if(im.complete&&im.naturalWidth===0&&im.src)bad()}};
+const ph=g=>g.photo?`<img src="${esc(g.photo)}" alt="${esc(g.name)}">`:`<span aria-hidden="true">${esc(g.ini)}</span>`;
+
+/* accueil */
+document.getElementById('socials').innerHTML=ME.map(m=>`<a class="so" href="${esc(m.u)}" rel="noopener">${ic(P[m.t],20)}<span class="lb">${esc(m.n)}</span></a>`).join('');
+document.getElementById('fso').innerHTML=ME.map(m=>`<a href="${esc(m.u)}" rel="noopener" aria-label="${esc(m.n)}">${ic(P[m.t])}</a>`).join('');
+const shown=G.slice(0,3);
+document.getElementById('avs').innerHTML=shown.map(g=>`<span class="av" style="background:${TH[g.th].c};color:${TH[g.th].a}">${g.photo?`<img src="${esc(g.photo)}" alt="">`:esc(g.ini)}</span>`).join('')+(G.length>3?`<span class="av more">+${G.length-3}</span>`:'');
+document.getElementById('minis').innerHTML=E.slice(0,3).map((e,i)=>`<span class="mini m${i}" style="background:${TH[e.th].c};color:${TH[e.th].a}"><span class="fb"><b>${esc(e.title)}</b></span>${thumb(e)}</span>`).reverse().join('');fixImgs(document.getElementById('minis'));
+
+/* invités */
+const contactsIcons=g=>g.contacts.map(c=>{const l=link(c);return l?`<a class="ic" href="${esc(l[0])}" rel="noopener" aria-label="${esc(l[2])} : ${esc(l[1])}">${ic(P[c.t])}</a>`:''}).join('');
+const epLine=e=>!e?'':`<div class="gep"><a class="yt" href="${esc(ytu(e))}" rel="noopener">${YTI}<span>${esc(e.title)}</span></a></div>`;
+const card=g=>{const t=TH[g.th];return `<article class="gc" style="--c:${t.c};--a:${t.a}"><div class="ph">${ph(g)}</div><h3><a href="#invite-${g.id}">${esc(g.name)}</a></h3><p class="spec">${esc(g.spec)}</p>${g.contacts.length?`<div class="icons">${contactsIcons(g)}</div>`:''}${epLine(epOf(g))}</article>`};
+const qi=document.getElementById('q'),gcards=document.getElementById('gcards');
+const renderG=()=>{const q=norm(qi.value.trim());const list=G.filter(g=>{if(!q)return true;const e=epOf(g);return norm([g.name,g.spec,e?e.title:''].join(' ')).includes(q)});gcards.innerHTML=list.length?list.map(card).join(''):'<p class="empty">Aucun invité ne correspond. Essaie « psychiatre » ou « foie ».</p>'};
+qi.addEventListener('input',renderG);renderG();
+
+const fiche=g=>{const t=TH[g.th],e=epOf(g);return `<div class="pane" style="--c:${t.c}"><div class="ph" style="--a:${t.a}">${ph(g)}</div></div><div style="--c:${t.c};--a:${t.a}"><h1>${esc(g.name)}</h1><p class="spec">${esc(g.spec)}</p><h2>Contacter ${esc(g.name)}</h2>${g.contacts.length?`<div class="cts">${g.contacts.map(c=>{const l=link(c);return l?`<a class="ctp" href="${esc(l[0])}" rel="noopener">${ic(P[c.t],20)}${esc(l[1])}</a>`:''}).join('')}</div>`:'<p class="soon-c">Contact bientôt disponible.</p>'}${g.also?`<p class="also">${esc(g.also)}</p>`:''}${e?`<h2>Son épisode</h2>${epCard(e)}`:''}</div>`};
+
+/* épisodes */
+document.getElementById('eps').innerHTML=E.map(epCard).join('');fixImgs(document.getElementById('eps'));
+document.getElementById('soon').innerHTML=SOON.map(s=>`<div class="sc"><em>Bientôt</em><b>${esc(s.title)}</b><span>${esc(s.who)}</span></div>`).join('');
+
+/* contact */
+document.getElementById('ways').innerHTML=
+  `<div class="way"><span class="i">${ic(P.email,22)}</span><div><b>E-mail</b><span><a href="mailto:${MAIL}">${MAIL}</a></span></div><button class="copy" type="button" id="cp">Copier</button></div>`+
+  `<a class="way" href="https://ig.me/m/dr.credomidas" rel="noopener"><span class="i">${ic(P.dm,22)}</span><div><b>Message privé Instagram</b><span>@dr.credomidas</span></div></a>`+
+  ME.filter(m=>m.t!=='instagram').map(m=>`<a class="way" href="${esc(m.u)}" rel="noopener"><span class="i">${ic(P[m.t],22)}</span><div><b>${esc(m.n)}</b><span>${esc(m.v)}</span></div></a>`).join('');
+document.getElementById('cp').addEventListener('click',async ev=>{const b=ev.currentTarget;try{await navigator.clipboard.writeText(MAIL);b.textContent='Copié'}catch(err){b.textContent='Sélectionne l’adresse'}setTimeout(()=>{b.textContent='Copier'},2200)});
+
+/* formulaire de contact (Netlify Forms une fois en ligne) */
+const cform=document.getElementById('cform'),fst=document.getElementById('f-status'),fbtn=document.getElementById('f-send');
+/* clé publique Web3Forms (formulaire envoyé vers credomidas@gmail.com) */
+const W3F_KEY='__W3F_KEY__';
+const PREVIEW=location.protocol==='file:'||/claude|localhost|^$/.test(location.hostname);
+cform.addEventListener('change',ev=>{if(ev.target.name==='motif')document.getElementById('fsubject').value='Site Dr Credo Midas : '+ev.target.value});
+/* indicatif pays : liste filtrable, on peut taper le nom ou le code */
+const CC=[["Afghanistan","93"],["Afrique du Sud","27"],["Albanie","355"],["Algérie","213"],["Allemagne","49"],["Andorre","376"],["Angola","244"],["Anguilla","1"],["Antigua-et-Barbuda","1"],["Arabie saoudite","966"],["Argentine","54"],["Arménie","374"],["Aruba","297"],["Australie","61"],["Autriche","43"],["Azerbaïdjan","994"],["Bahamas","1"],["Bahreïn","973"],["Bangladesh","880"],["Barbade","1"],["Belgique","32"],["Belize","501"],["Bénin","229"],["Bermudes","1"],["Bhoutan","975"],["Biélorussie","375"],["Bolivie","591"],["Bosnie-Herzégovine","387"],["Botswana","267"],["Brésil","55"],["Brunei","673"],["Bulgarie","359"],["Burkina Faso","226"],["Burundi","257"],["Cambodge","855"],["Cameroun","237"],["Canada","1"],["Cap-Vert","238"],["Chili","56"],["Chine","86"],["Chypre","357"],["Colombie","57"],["Comores","269"],["Congo-Brazzaville","242"],["Congo-Kinshasa","243"],["Corée du Nord","850"],["Corée du Sud","82"],["Costa Rica","506"],["Côte d’Ivoire","225"],["Croatie","385"],["Cuba","53"],["Curaçao","599"],["Danemark","45"],["Djibouti","253"],["Dominique","1"],["Égypte","20"],["Émirats arabes unis","971"],["Équateur","593"],["Érythrée","291"],["Espagne","34"],["Estonie","372"],["Eswatini","268"],["État de la Cité du Vatican","39"],["États-Unis","1"],["Éthiopie","251"],["Fidji","679"],["Finlande","358"],["France","33"],["Gabon","241"],["Gambie","220"],["Géorgie","995"],["Ghana","233"],["Gibraltar","350"],["Grèce","30"],["Grenade","1"],["Groenland","299"],["Guadeloupe","590"],["Guam","1"],["Guatemala","502"],["Guernesey","44"],["Guinée","224"],["Guinée équatoriale","240"],["Guinée-Bissau","245"],["Guyana","592"],["Guyane française","594"],["Haïti","509"],["Honduras","504"],["Hong Kong","852"],["Hongrie","36"],["Île Christmas","61"],["Île de l’Ascension","247"],["Île de Man","44"],["Île Norfolk","672"],["Îles Åland","358"],["Îles Caïmans","1"],["Îles Cocos","61"],["Îles Cook","682"],["Îles Féroé","298"],["Îles Malouines","500"],["Îles Mariannes du Nord","1"],["Îles Marshall","692"],["Îles Salomon","677"],["Îles Turques-et-Caïques","1"],["Îles Vierges britanniques","1"],["Îles Vierges des États-Unis","1"],["Inde","91"],["Indonésie","62"],["Irak","964"],["Iran","98"],["Irlande","353"],["Islande","354"],["Israël","972"],["Italie","39"],["Jamaïque","1"],["Japon","81"],["Jersey","44"],["Jordanie","962"],["Kazakhstan","7"],["Kenya","254"],["Kirghizstan","996"],["Kiribati","686"],["Kosovo","383"],["Koweït","965"],["La Réunion","262"],["Laos","856"],["Lesotho","266"],["Lettonie","371"],["Liban","961"],["Liberia","231"],["Libye","218"],["Liechtenstein","423"],["Lituanie","370"],["Luxembourg","352"],["Macao","853"],["Macédoine du Nord","389"],["Madagascar","261"],["Malaisie","60"],["Malawi","265"],["Maldives","960"],["Mali","223"],["Malte","356"],["Maroc","212"],["Martinique","596"],["Maurice","230"],["Mauritanie","222"],["Mayotte","262"],["Mexique","52"],["Micronésie","691"],["Moldavie","373"],["Monaco","377"],["Mongolie","976"],["Monténégro","382"],["Montserrat","1"],["Mozambique","258"],["Myanmar (Birmanie)","95"],["Namibie","264"],["Nauru","674"],["Népal","977"],["Nicaragua","505"],["Niger","227"],["Nigeria","234"],["Niue","683"],["Norvège","47"],["Nouvelle-Calédonie","687"],["Nouvelle-Zélande","64"],["Oman","968"],["Ouganda","256"],["Ouzbékistan","998"],["Pakistan","92"],["Palaos","680"],["Palestine","970"],["Panama","507"],["Papouasie-Nouvelle-Guinée","675"],["Paraguay","595"],["Pays-Bas","31"],["Pays-Bas caribéens","599"],["Pérou","51"],["Philippines","63"],["Pologne","48"],["Polynésie française","689"],["Porto Rico","1"],["Portugal","351"],["Qatar","974"],["République centrafricaine","236"],["République dominicaine","1"],["Roumanie","40"],["Royaume-Uni","44"],["Russie","7"],["Rwanda","250"],["Sahara occidental","212"],["Saint-Barthélemy","590"],["Saint-Christophe-et-Niévès","1"],["Saint-Marin","378"],["Saint-Martin","590"],["Saint-Martin (partie néerlandaise)","1"],["Saint-Pierre-et-Miquelon","508"],["Saint-Vincent-et-les Grenadines","1"],["Sainte-Hélène","290"],["Sainte-Lucie","1"],["Salvador","503"],["Samoa","685"],["Samoa américaines","1"],["Sao Tomé-et-Principe","239"],["Sénégal","221"],["Serbie","381"],["Seychelles","248"],["Sierra Leone","232"],["Singapour","65"],["Slovaquie","421"],["Slovénie","386"],["Somalie","252"],["Soudan","249"],["Soudan du Sud","211"],["Sri Lanka","94"],["Suède","46"],["Suisse","41"],["Suriname","597"],["Svalbard et Jan Mayen","47"],["Syrie","963"],["Tadjikistan","992"],["Taïwan","886"],["Tanzanie","255"],["Tchad","235"],["Tchéquie","420"],["Territoire britannique de l’océan Indien","246"],["Thaïlande","66"],["Timor oriental","670"],["Togo","228"],["Tokelau","690"],["Tonga","676"],["Trinité-et-Tobago","1"],["Tristan da Cunha","290"],["Tunisie","216"],["Turkménistan","993"],["Turquie","90"],["Tuvalu","688"],["Ukraine","380"],["Uruguay","598"],["Vanuatu","678"],["Venezuela","58"],["Viêt Nam","84"],["Wallis-et-Futuna","681"],["Yémen","967"],["Zambie","260"],["Zimbabwe","263"]];
+const ccIn=document.getElementById('f-cc'),ccList=document.getElementById('cc-list'),telIn=document.getElementById('f-tel'),ccErr=document.getElementById('cc-err');
+let ccSel=null,ccOpts=[],ccAct=-1;
+const nz=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[’']/g,' ').trim();
+const ccLabel=c=>'+'+c[1]+' '+c[0];
+const ccFind=q=>{
+  const t=nz(q);if(!t||(ccSel&&q===ccLabel(ccSel)))return CC;
+  if(/^[+\d\s]+$/.test(t)){const d=t.replace(/\D/g,'').replace(/^00/,'');if(!d)return CC;return CC.filter(c=>c[1].startsWith(d)).sort((a,b)=>(a[1]!==d)-(b[1]!==d)||a[1].length-b[1].length)}
+  const w=CC.filter(c=>nz(c[0]).startsWith(t)),i=CC.filter(c=>!nz(c[0]).startsWith(t)&&nz(c[0]).includes(t));return w.concat(i)};
+const ccShow=()=>{
+  ccOpts=ccFind(ccIn.value);ccAct=ccOpts.length?Math.max(0,ccSel?ccOpts.indexOf(ccSel):0):-1;
+  ccList.innerHTML=ccOpts.length?ccOpts.map((c,k)=>`<li role="option" id="cco${k}" data-k="${k}" aria-selected="${k===ccAct}"><b>${esc(c[0])}</b><span>+${c[1]}</span></li>`).join(''):'<li class="none" role="option" aria-disabled="true">Aucun pays trouvé</li>';
+  ccList.hidden=false;ccIn.setAttribute('aria-expanded','true');ccMark()};
+const ccMark=()=>{[...ccList.children].forEach((li,k)=>li.setAttribute('aria-selected',k===ccAct));if(ccAct>=0){ccIn.setAttribute('aria-activedescendant','cco'+ccAct);const li=ccList.children[ccAct];if(li)li.scrollIntoView({block:'nearest'})}else ccIn.removeAttribute('aria-activedescendant')};
+const ccClose=()=>{ccList.hidden=true;ccIn.setAttribute('aria-expanded','false');ccIn.removeAttribute('aria-activedescendant')};
+const ccPick=(c,focusTel)=>{ccSel=c;ccIn.value=c?ccLabel(c):'';ccErr.hidden=true;ccClose();if(c&&focusTel)telIn.focus()};
+const ccSettle=()=>{if(ccSel&&ccIn.value===ccLabel(ccSel))return;const m=ccFind(ccIn.value),d=nz(ccIn.value).replace(/\D/g,'').replace(/^00/,'');
+  const exact=d&&/^[+\d\s]+$/.test(nz(ccIn.value))?m.find(c=>c[1]===d):null;
+  if(exact)ccPick(exact);else if(ccIn.value.trim()&&m.length===1)ccPick(m[0]);else if(!ccIn.value.trim())ccSel=null};
+ccIn.addEventListener('focus',()=>{ccIn.select();ccShow()});
+ccIn.addEventListener('input',()=>{ccSel=null;ccShow()});
+ccIn.addEventListener('keydown',e=>{
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(ccList.hidden)ccShow();else if(ccOpts.length){ccAct=(ccAct+(e.key==='ArrowDown'?1:-1)+ccOpts.length)%ccOpts.length;ccMark()}}
+  else if(e.key==='Enter'){if(!ccList.hidden&&ccAct>=0){e.preventDefault();ccPick(ccOpts[ccAct],true)}}
+  else if(e.key==='Escape'){if(!ccList.hidden){e.preventDefault();ccClose()}}
+  else if(e.key==='Tab'){if(!ccList.hidden&&ccAct>=0&&ccIn.value.trim()&&!ccSel)ccPick(ccOpts[ccAct]);ccClose()}});
+ccIn.addEventListener('blur',()=>{ccSettle();ccClose()});
+ccList.addEventListener('mousedown',e=>e.preventDefault());
+ccList.addEventListener('click',e=>{const li=e.target.closest('li[data-k]');if(li)ccPick(ccOpts[+li.dataset.k],true)});
+/* un numéro collé avec +221 ou 00221 : on repère l'indicatif tout seul */
+telIn.addEventListener('blur',()=>{const v=telIn.value.trim(),m=v.match(/^(?:\+|00)\s*(\d[\d\s]*)/);if(!m)return;const d=m[1].replace(/\s/g,'');
+  for(let n=Math.min(4,d.length);n>0;n--){const c=CC.find(x=>x[1]===d.slice(0,n));if(!c)continue;
+    if(!ccSel||ccSel[1]!==c[1])ccPick(c);
+    let s=v.replace(/^(\+|00)\s*/,''),k=0,q=0;while(q<s.length&&k<n){if(/\d/.test(s[q]))k++;q++}
+    telIn.value=s.slice(q).replace(/^[\s.\-]+/,'');break}});
+telIn.addEventListener('input',()=>{if(!telIn.value.trim())ccErr.hidden=true});
+cform.addEventListener('submit',async ev=>{
+  ev.preventDefault();fst.className='status';
+  ccSettle();
+  if(telIn.value.trim()&&!ccSel){ccErr.hidden=false;ccIn.focus();return}
+  if(PREVIEW){fst.className='status ok';fst.textContent='Aperçu : le formulaire est prêt. L’envoi marchera une fois le site en ligne sur Netlify.';return}
+  fbtn.disabled=true;fbtn.textContent='Envoi…';
+  try{
+    const fd=new FormData(cform);if(telIn.value.trim()&&ccSel)fd.set('telephone','+'+ccSel[1]+' '+telIn.value.trim()+' ('+ccSel[0]+')');
+    const data=Object.fromEntries(fd);data.botcheck=!!cform.botcheck.checked;data.access_key=W3F_KEY;data.from_name='Site Dr Credo Midas';data.replyto=data.email;
+    const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok||!j.success)throw new Error(j.message||r.status);
+    document.getElementById('formbox').innerHTML='<div class="done"><h2>Merci, ton message est bien parti.</h2><p>Je te réponds par e-mail dès que possible.</p></div>';
+  }catch(err){fst.className='status err';fst.textContent='L’envoi n’a pas marché. Réessaie dans un moment, ou écris directement à '+MAIL+'.';fbtn.disabled=false;fbtn.textContent='Envoyer le message'}
+});
+
+/* pages */
+const views=[...document.querySelectorAll('[data-view]')];
+const navs=[...document.querySelectorAll('.nav a')];
+const titles={accueil:'Dr Credo Midas',invites:'Les invités, Dr Credo Midas',episodes:'Les épisodes, Dr Credo Midas',contact:'Contact, Dr Credo Midas'};
+const ORDER={accueil:0,invites:1,fiche:1.5,episodes:2,contact:3};
+let curView=null;
+const route=()=>{
+  let h=location.hash.slice(1)||'accueil',v=h,title=titles[h],g=null;
+  if(h.startsWith('invite-')){g=GB[h.slice(7)];if(g){v='fiche';title=g.name+', Dr Credo Midas'}else v='invites'}
+  if(!views.some(s=>s.dataset.view===v)){v='accueil';title=titles.accueil}
+  const apply=()=>{
+    if(g){document.getElementById('fiche').innerHTML=fiche(g);fixImgs(document.getElementById('fiche'))}
+    for(const s of views){s.hidden=s.dataset.view!==v;s.classList.remove('in-fwd','in-back')}
+    const cur=v==='fiche'?'invites':v;
+    for(const a of navs){if(a.getAttribute('href')==='#'+cur)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}
+    document.title=title;window.scrollTo(0,0);
+  };
+  const from=curView;curView=v;
+  const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(from===null||calm||(from===v&&!g)){apply();return}
+  const dir=ORDER[v]>=ORDER[from]?'fwd':'back';
+  document.documentElement.dataset.dir=dir;
+  if(document.startViewTransition){document.startViewTransition(apply)}
+  else{apply();const m=views.find(s=>s.dataset.view===v);void m.offsetWidth;m.classList.add('in-'+dir)}
+};
+addEventListener('hashchange',route);route();
+const top=document.getElementById('top');addEventListener('scroll',()=>top.classList.toggle('scrolled',scrollY>8),{passive:true});
+}
+</script>
+</body>
+</html>
